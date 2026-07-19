@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", Arial, Helvetica, sans-serif;
+  
+  --color-brand-50: #f4f6f8;
+  --color-brand-100: #e3e8ec;
+  --color-brand-200: #c6d1da;
+  --color-brand-300: #9cb2c1;
+  --color-brand-400: #6d8ea3;
+  --color-brand-500: #4a7189;
+  --color-brand-600: #3b5a6f;
+  --color-brand-700: #314a5d;
+  --color-brand-800: #293e4f;
+  --color-brand-900: #243543;
+  --color-brand-950: #16222b;
+
+  --color-accent: #d4a373;
+
+  --color-background: #f4f6f8; /* A light greyish background for the admin panel to make white cards pop */
+  --color-foreground: #111111;
+  --color-surface: #ffffff;
+  --color-border: #e3e8ec;
+  --color-sidebar: #16222b; /* Dark sidebar */
+  --color-sidebar-foreground: #e3e8ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply antialiased text-sm;
+  }
+}
+
+/* Custom Utilities for Admin Panel */
+@layer utilities {
+  .admin-card {
+    @apply bg-surface border border-border rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] overflow-hidden;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground/70 hover:bg-white/10 hover:text-white transition-all duration-200;
+  }
+  
+  .sidebar-link-active {
+    @apply bg-white/10 text-white font-medium shadow-sm;
+  }
+}
