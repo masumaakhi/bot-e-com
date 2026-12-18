@@ -91,7 +91,7 @@ export default function ProductActions({ product }: ProductActionsProps) {
           <div className="flex flex-wrap gap-2">
             {/* Hardcode a few typical sizes to show disabled states. Real app would use product.sizes vs availableInventory */}
             {["XS", "S", "M", "L", "XL", "XXL"].map(size => {
-              const isAvailable = product.sizes.includes(size);
+              const isAvailable = (product.sizes ?? []).includes(size);
               return (
                 <button
                   key={size}

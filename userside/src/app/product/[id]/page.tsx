@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     notFound();
   }
 
-  const relatedProducts = await fetchRelatedProducts(product.category, product.id);
+  const relatedProducts = await fetchRelatedProducts(product.category || "", product.id);
 
   return (
     <main className="flex min-h-screen flex-col w-full bg-white pb-24 lg:pb-0">
@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         <Breadcrumb items={[
           { label: "Shop", href: "/shop" }, 
-          { label: product.category, href: `/shop?category=${product.category}` },
+          { label: product.category || "Category", href: product.category ? `/shop?category=${product.category}` : "/shop" },
           { label: product.name }
         ]} />
 

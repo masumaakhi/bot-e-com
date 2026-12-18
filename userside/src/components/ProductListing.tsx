@@ -95,7 +95,7 @@ export default function ProductListing({
         setProducts(response.products);
       } else {
         setProducts((prev) => {
-          const newProducts = response.products.filter(p => !prev.some(existing => existing.id === p.id));
+          const newProducts = response.products.filter((p: Product) => !prev.some(existing => existing.id === p.id));
           return [...prev, ...newProducts];
         });
       }
